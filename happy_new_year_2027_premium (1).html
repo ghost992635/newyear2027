@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 - By Vivekanand</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:radial-gradient(circle at top,#1a326e,#070b1b 75%);color:white;font-family:Arial,sans-serif;overflow:hidden}
+.stars{position:fixed;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:55px 55px;opacity:.25}
+canvas{position:fixed;inset:0;pointer-events:none}
+.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;z-index:2}
+.card{width:100%;max-width:430px;padding:30px 22px;text-align:center;background:rgba(10,18,60,.78);border:1px solid #3d8bff;border-radius:28px;box-shadow:0 0 40px #00ccff33}
+.fire{font-size:45px}
+h1{font-size:27px;color:#00e5ff;text-shadow:0 0 15px #00ccff;margin:10px 0}
+p{color:#dceeff;font-size:14px;line-height:1.7}
+input,select{width:100%;padding:14px;border-radius:14px;border:1px solid #3d8bff;background:#0a1a3e;color:white;text-align:center;font-size:16px;margin:8px 0;outline:none}
+select{text-align:left}
+label{font-size:14px;color:#ffd700;font-weight:bold;line-height:1.5;display:block;margin:10px 0 4px}
+button{width:100%;padding:14px;border:none;border-radius:28px;background:linear-gradient(90deg,#00ccff,#a155ff);color:white;font-weight:bold;font-size:17px;cursor:pointer;margin-top:8px}
+.small{font-size:11px;letter-spacing:3px;color:#8aa8ff;margin-top:15px}
+#page2,#page3{display:none;overflow-y:auto}
+.big{font-size:32px;line-height:1.1}
+.year{font-size:85px;font-weight:900;background:linear-gradient(90deg,#00e5ff,#ff2a6d,#ffd700);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.dear{font-size:22px;margin:10px 0}
+.box{background:rgba(255,255,255,.08);border:1px solid #3d5bff;border-radius:16px;padding:15px;margin:12px 0;text-align:center}
+.box h3{color:#00e5ff;margin-bottom:8px;font-size:16px}
+.insta{display:inline-block;margin-top:12px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;text-decoration:none;padding:11px 24px;border-radius:25px;font-weight:bold;font-size:16px;box-shadow:0 0 18px #d62976}
+.follow-line{margin-top:8px;font-size:13px;color:#ffd700;line-height:1.5}
+.by{position:fixed;bottom:8px;right:10px;z-index:10;font-size:14px;background:rgba(0,0,0,.6);padding:7px 13px;border-radius:20px;border:1px solid #ff2a6d}
+.back{background:none;border:1px solid #3d8bff;color:#8aa8ff;padding:8px 25px;border-radius:20px;margin-top:10px;width:auto;cursor:pointer}
+.vk-logo{width:100px;height:100px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#ffd700,#ff2a6d,#a155ff);display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid gold;box-shadow:0 0 30px gold,0 0 50px #ff2a6d}
+.vk-logo .crown{font-size:32px;line-height:1}
+.vk-logo .vk{font-size:28px;font-weight:900;color:#fff;letter-spacing:2px;text-shadow:0 2px 5px #000}
+.vk-logo .nm{font-size:8px;letter-spacing:1px;color:#fff;max-width:85px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rose-box{margin-top:10px;font-size:13px;color:#ff8fb1}
+.lang-btn{width:100%;padding:14px;border-radius:14px;border:1px solid #3d8bff;background:#0a1a3e;color:#fff;font-size:16px;font-weight:bold;margin:6px 0;cursor:pointer}
+.urdu{font-family:Arial,sans-serif;direction:rtl}
+
+/* Share section - added without changing the existing website styles */
+.share-section{margin-top:18px;padding:16px 12px;background:rgba(255,255,255,.06);border:1px solid #536dfe;border-radius:20px}
+.share-section h3{color:#00e5ff;font-size:18px;margin-bottom:6px}
+.share-section>p{font-size:12px}
+.share-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:12px}
+.share-btn{width:auto;flex:1 1 125px;max-width:180px;margin:0;padding:11px 12px;border-radius:25px;font-size:14px;box-shadow:0 4px 14px #0004;transition:transform .2s,filter .2s}
+.share-btn:active{transform:scale(.96);filter:brightness(1.12)}
+.share-whatsapp{background:linear-gradient(135deg,#25d366,#128c7e)}
+.share-facebook{background:linear-gradient(135deg,#1877f2,#0755b8)}
+.share-telegram{background:linear-gradient(135deg,#2aabee,#168acd)}
+.share-instagram{background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.share-copy{background:linear-gradient(135deg,#667eea,#764ba2)}
+.share-section .share-status{min-height:18px;margin-top:9px;color:#9fffd0;font-size:12px}
+@media(max-width:360px){.share-btn{flex-basis:100%;max-width:none}}
+
+
+/* PREMIUM BLACK & GOLD REDESIGN */
+:root{--gold:#f8d477;--gold2:#b88932;--ink:#08090d;--panel:rgba(17,17,22,.91);--muted:#d7d0bf}
+body{background:radial-gradient(ellipse at 50% -12%,#59431d 0%,#17130d 32%,#08090d 72%);color:#fff;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow:hidden}
+.stars{background-image:radial-gradient(rgba(255,224,151,.9) .8px,transparent 1px),radial-gradient(rgba(255,255,255,.65) .7px,transparent 1px);background-size:73px 73px,113px 113px;background-position:0 0,30px 42px;opacity:.25}
+.screen{padding:22px 16px}
+.card{max-width:460px;padding:30px 24px;background:linear-gradient(155deg,rgba(31,27,19,.96),rgba(9,10,13,.96) 65%);border:1px solid rgba(248,212,119,.62);border-radius:26px;box-shadow:0 18px 65px #000a,0 0 32px #d6a84a18,inset 0 1px #fff2;backdrop-filter:blur(16px);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(248,212,119,.15);border-radius:19px;pointer-events:none}
+.fire{font-size:42px;filter:drop-shadow(0 0 13px #f8d47788)}
+h1{font-family:Georgia,serif;font-size:clamp(27px,7vw,35px);letter-spacing:1.5px;color:var(--gold);text-shadow:0 0 18px #e9bb5966;margin:13px 0}
+p{color:var(--muted);font-size:14px;line-height:1.75}
+input,select{width:100%;padding:15px 14px;border-radius:13px;border:1px solid #8f7139;background:#12120f;color:#fff;text-align:center;font-size:16px;margin:9px 0;outline:none;box-shadow:inset 0 2px 8px #0008}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f8d47722}
+input::placeholder{color:#b8ad96}
+select option{background:#12120f;color:#fff}
+label{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:.25px;line-height:1.6;display:block;margin:12px 0 4px}
+button{width:100%;padding:14px;border:1px solid #ffe6a2;border-radius:28px;background:linear-gradient(135deg,#f8df9b,#bd8b35 55%,#8c6223);color:#17120a;font-weight:800;font-size:16px;cursor:pointer;margin-top:10px;box-shadow:0 7px 20px #c18d352e,inset 0 1px #fff9;transition:transform .2s,filter .2s}
+button:active{transform:translateY(1px) scale(.99);filter:brightness(1.08)}
+.small{font-size:10px;letter-spacing:3px;color:#c7a65e;margin-top:17px}
+#page2,#page3{display:none;overflow-y:auto;overscroll-behavior:contain}
+#page2 .card{max-width:440px}
+#page2 .card>div:first-child{filter:drop-shadow(0 0 12px #f8d47766)}
+.lang-btn{width:100%;padding:14px;border-radius:13px;border:1px solid #786033;background:linear-gradient(135deg,#252117,#111);color:#f7e6bd;font-size:15px;font-weight:700;margin:7px 0;cursor:pointer;box-shadow:inset 0 1px #fff1}
+.lang-btn:hover{border-color:var(--gold);background:#302716}
+.big{font-family:Georgia,serif;font-size:clamp(28px,8vw,39px);line-height:1.12;color:#f7e7c2;letter-spacing:1px}
+.year{font-family:Georgia,serif;font-size:clamp(76px,21vw,100px);font-weight:900;background:linear-gradient(180deg,#fff1b8 5%,#f1c45c 45%,#9d681e 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1.05;filter:drop-shadow(0 4px 14px #d7a53d44)}
+.dear{font-family:Georgia,serif;font-size:23px;color:#f8d477;margin:14px 0}
+.box{background:linear-gradient(145deg,#ffffff0d,#d7ad4d0a);border:1px solid #9a793d88;border-radius:16px;padding:16px;margin:13px 0;text-align:center;box-shadow:inset 0 1px #fff1}
+.box h3{color:#f4d17c;margin-bottom:9px;font-size:14px;letter-spacing:.8px}
+.insta{display:inline-block;margin-top:13px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);color:#fff;text-decoration:none;padding:11px 23px;border-radius:25px;font-weight:800;font-size:15px;box-shadow:0 0 20px #d6297644}
+.follow-line{margin-top:10px;font-size:12px;color:#e6c46f;line-height:1.7}
+.by{position:fixed;bottom:9px;right:10px;z-index:10;font-size:12px;background:#11100de8;color:#f8d477;padding:8px 13px;border-radius:20px;border:1px solid #b68a3b;box-shadow:0 4px 15px #0008}
+.back{background:#17150f;border:1px solid #9c7a3d;color:#f3d58f;padding:9px 24px;border-radius:20px;margin-top:12px;width:auto;cursor:pointer;box-shadow:none}
+.vk-logo{width:94px;height:94px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 25%,#66502b,#17130c 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px solid #f1d27f;box-shadow:0 0 0 5px #f1d27f18,0 0 28px #d8a84155}
+.vk-logo .crown{font-size:27px;line-height:1}
+.vk-logo .vk{font-size:25px;font-weight:900;color:#f9df9b;letter-spacing:2px;text-shadow:0 2px 7px #000}
+.vk-logo .nm{font-size:8px;letter-spacing:1px;color:#fff1d1;max-width:85px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rose-box{margin-top:14px;font-size:14px;color:#f0b6c3;line-height:1.9}
+.share-section{margin-top:18px;padding:17px 12px;background:#ffffff08;border:1px solid #a17c3c;border-radius:18px}
+.share-section h3{color:#f5d27e;font-family:Georgia,serif;font-size:19px;margin-bottom:7px}
+.share-section>p{font-size:12px}
+.share-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:12px}
+.share-btn{width:auto;flex:1 1 125px;max-width:180px;margin:0;padding:11px 12px;border:0;border-radius:25px;color:#fff;font-size:13px;box-shadow:0 4px 14px #0005}
+.share-whatsapp{background:linear-gradient(135deg,#25d366,#128c7e)}
+.share-facebook{background:linear-gradient(135deg,#1877f2,#0755b8)}
+.share-telegram{background:linear-gradient(135deg,#2aabee,#168acd)}
+.share-instagram{background:linear-gradient(135deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.share-copy{background:linear-gradient(135deg,#c6a04e,#80602b)}
+.share-section .share-status{min-height:18px;margin-top:9px;color:#b9f4ca;font-size:12px}
+.countdown{display:flex;justify-content:center;gap:8px;margin:18px 0 10px}
+.countdown-unit{min-width:62px;padding:9px 7px;border:1px solid #96743b;border-radius:12px;background:linear-gradient(145deg,#ffffff10,#0006);box-shadow:inset 0 1px #fff1}
+.countdown-unit strong{display:block;color:#f8d477;font-family:Georgia,serif;font-size:23px;line-height:1.2}
+.countdown-unit span{display:block;color:#bdb19a;font-size:9px;letter-spacing:1.3px;margin-top:3px}
+.countdown-caption{font-size:10px;color:#c9ad6b;letter-spacing:2px;text-transform:uppercase}
+@media(max-width:380px){.card{padding:26px 17px}.countdown{gap:5px}.countdown-unit{min-width:55px;padding:8px 5px}.countdown-unit strong{font-size:20px}.share-btn{flex-basis:100%;max-width:none}}
+@media(min-width:700px){.card{padding:34px 30px}.screen{padding:28px}}
+
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<canvas id="fw"></canvas>
+<div class="screen" id="page1">
+<div class="card">
+<div class="fire">🎆</div>
+<h1>WELCOME 2027</h1>
+<p>A New Year, A New Beginning!<br>Apna naam likho aur rishta chuno.</p>
+
+<div class="countdown-caption">COUNTDOWN TO 2027</div>
+<div class="countdown" aria-label="Countdown to New Year 2027">
+  <div class="countdown-unit"><strong id="cdDays">--</strong><span>DAYS</span></div>
+  <div class="countdown-unit"><strong id="cdHours">--</strong><span>HOURS</span></div>
+  <div class="countdown-unit"><strong id="cdMinutes">--</strong><span>MINUTES</span></div>
+  <div class="countdown-unit"><strong id="cdSeconds">--</strong><span>SECONDS</span></div>
+</div>
+
+<input id="username" placeholder="✍️ Apna Naam Likho">
+<label>💖 Ye Link Kisne Bheja Hai?<br>Wo Aapke Kya Lagte Hai? Select Karo 👇</label>
+<select id="relation">
+<option value="Dost">💙 Mera Dost Hai</option>
+<option value="Apna Dost">🤝 Mera Apna Dost Hai</option>
+<option value="Jigri Bhai">🔥 Mera Jigri Bhai Hai</option>
+<option value="Best Friend">💎 Mera Best Friend Hai</option>
+<option value="Bhai">💪 Mera Bhai Hai</option>
+<option value="Bhaiya">🙏 Mere Bhaiya Hai</option>
+<option value="Chote Bhai">👦 Mera Chota Bhai Hai</option>
+<option value="Behen">🌸 Meri Behen Hai</option>
+<option value="Dada">👴 Mere Dada Hai</option>
+<option value="Papa">❤️ Mere Papa Hai</option>
+<option value="Jija">🤵 Mere Jija Hai</option>
+<option value="Bhanja">👶 Mera Bhanja Hai</option>
+<option value="Muslim Dost">☪️ Mera Muslim Dost Hai</option>
+<option value="Hindu Dost">🕉️ Mera Hindu Dost Hai</option>
+<option value="Crush">😍 Mera Crush Hai</option>
+<option value="Love">❤️ Mera Love Hai</option>
+<option value="Girlfriend">💋 Meri Girlfriend Hai</option>
+<option value="Boyfriend">😘 Mera Boyfriend Hai</option>
+<option value="Family">🏠 Meri Family Hai</option>
+</select>
+<button onclick="goPage2()">NEXT ➜</button>
+<div class="small">✦ NEW YEAR SPECIAL ✦</div>
+</div>
+</div>
+<div class="screen" id="page2">
+<div class="card">
+<div style="font-size:40px">🌐</div>
+<h1>Language Chuno</h1>
+<p>Tu kis language me dekhna chahta hai?<br>Select karo 👇</p>
+<button class="lang-btn" onclick="selectLang('hindi')">🇮🇳 हिंदी - Hindi Me Dekho</button>
+<button class="lang-btn" onclick="selectLang('english')">🇬🇧 English - English Me Dekho</button>
+<button class="lang-btn" onclick="selectLang('urdu')">☪️ اردو - Urdu Me Dekho</button>
+<button class="lang-btn" onclick="selectLang('hinglish')">✍️ Hinglish - Roman Me Dekho</button>
+<button class="back" onclick="goBack1()">← BACK</button>
+</div>
+</div>
+<!-- PAGE 3 -->
+<div class="screen" id="page3">
+  <div class="card">
+    <div class="vk-logo">
+      <div class="crown">👑</div>
+      <div class="vk" id="userInitials">VK</div>
+      <div class="nm" id="userLogoName">VIVEKANAND</div>
+    </div>
+    <p style="letter-spacing:3px;font-size:11px;margin-top:12px">✦ A NEW BEGINNING ✦</p>
+    <div class="big" id="happyText">HAPPY NEW<br>YEAR</div>
+    <div class="year">2027</div>
+    <div class="dear"><span id="dearWord">Dear</span> <span id="showName">Dost</span> 🥰<br><span id="showRelation" style="font-size:15px;color:#00e5ff">Mera Dost</span></div>
+    <p id="wishPara">May this New Year bring you...</p>
+    <div class="box">
+      <h3 id="shayariTitle">💙 DOSTI SPECIAL</h3>
+      <p id="shayariText">Shayari loading...</p>
+    </div>
+    <div class="box">
+      <h3 id="wishTitle">✨ NEW YEAR WISHES</h3>
+      <p id="wish2">...</p>
+    </div>
+    <div class="rose-box">🥀 <span id="roseText">A Special Rose For You</span> 🥀<br><span id="roseSub">Coding se bana hua pyaara sa Rose</span></div>
+    <a class="insta" href="https://instagram.com/its_Vivekanand_99" target="_blank">📸 @its_Vivekanand_99 - Follow Me</a>
+    <p class="follow-line">✨ Aise hi Har Festival ki<br>Website ke liye Mujhe Follow Karo ✨<br>👇 Nayi Website Sabse Pehle Yahi Milegi 👇</p>
+    <p style="margin-top:12px;font-size:12px;letter-spacing:2px" id="madeBy">MADE WITH ❤️ BY VIVEKANAND</p>
+    <button class="back" onclick="goBack2()">← BACK</button>
+
+    <section class="share-section" aria-label="Share this page">
+      <h3>✨ Share This Page ✨</h3>
+      <p>Apne friends aur family ke saath New Year wishes share karo!</p>
+      <div class="share-buttons">
+        <button class="share-btn share-whatsapp" onclick="sharePage('whatsapp')">💬 WhatsApp</button>
+        <button class="share-btn share-facebook" onclick="sharePage('facebook')">📘 Facebook</button>
+        <button class="share-btn share-telegram" onclick="sharePage('telegram')">✈️ Telegram</button>
+        <button class="share-btn share-instagram" onclick="sharePage('instagram')">📸 Instagram</button>
+        <button class="share-btn share-copy" onclick="sharePage('copy')">🔗 Copy Link</button>
+      </div>
+      <p id="shareStatus" class="share-status" role="status" aria-live="polite"></p>
+    </section>
+
+  </div>
+</div>
+<div class="by">By Vivekanand ❤️</div>
+
+<script>
+let cv=document.getElementById("fw"),ctx=cv.getContext("2d");
+cv.width=innerWidth;cv.height=innerHeight;
+let W=cv.width,H=cv.height,fw=[],rose=[];
+let CX=W/2,CY=H-85;
+for(let layer=0;layer<3;layer++){
+ let maxR=[45,30,15][layer],cnt=[120,90,50][layer];
+ for(let i=0;i<cnt;i++){
+  let t=i*2.39996+layer, r=maxR*Math.sqrt(Math.random());
+  rose.push({x:CX+r*Math.cos(t),y:CY+r*Math.sin(t)*0.92,c:layer==2?"#8b0000":layer==1?"#cc0000":"#ff1a1a",s:0.7+Math.random()*1.2,ph:Math.random()*6.28});
+ }
+}
+let time=0,celebrating=false;
+function boom(){
+ if(!celebrating) return;
+ for(let k=0;k<2;k++){
+  let x=Math.random()*W,y=Math.random()*H*0.3+40,col=["gold","#ff2a6d","cyan","#00ff66"][Math.floor(Math.random()*4)];
+  for(let i=0;i<30;i++){let a=Math.random()*Math.PI*2,sp=Math.random()*3+1;fw.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,c:col});}
+ }
+}
+setInterval(boom,2000);
+function animate(){
+ time+=0.02;ctx.clearRect(0,0,W,H);
+ for(let i=fw.length-1;i>=0;i--){let p=fw[i];p.x+=p.vx;p.y+=p.vy;p.vy+=0.03;p.life-=0.01;if(p.life<=0){fw.splice(i,1);continue}ctx.globalAlpha=p.life;ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2,0,7);ctx.fill();}
+ ctx.globalAlpha=1;
+ if(celebrating){
+  ctx.strokeStyle="#00b33c";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(CX,CY+45);ctx.lineTo(CX,CY+110);ctx.stroke();
+  for(let p of rose){ctx.fillStyle=p.c;ctx.shadowColor=p.c;ctx.shadowBlur=6;ctx.beginPath();ctx.arc(p.x+Math.sin(time*2+p.ph)*1,p.y+Math.cos(time*2+p.ph)*1,p.s,0,7);ctx.fill();}
+  ctx.shadowBlur=0;
+ }
+ requestAnimationFrame(animate);
+}
+animate();
+let LANG={
+hindi:{dear:"प्रिय",wishPara:"नया साल आपके लिए<br>अनंत खुशियाँ, नए सपने,<br>सुंदर यादें और सफलता लेकर आए।<br>आपके सभी सपने सच हों! ✨",wish2:"नए साल की नई सुबह हो खास,<br>पूरे हों तुम्हारे हर एक अरमान।<br>हँसते रहो तुम हर पल, हर बार,<br>खुशियों से भरा रहे तुम्हारा संसार! 🎉",wishTitle:"✨ नए साल की शुभकामनाएँ",roseText:"तुम्हारे लिए एक खास गुलाब",roseSub:"कोडिंग से बना हुआ प्यारा सा गुलाब",madeBy:"❤️ विवेकानंद द्वारा बनाया गया ❤️",happy:"नए साल की<br>शुभकामनाएँ"},
+english:{dear:"Dear",wishPara:"May this New Year bring you<br>endless happiness, new dreams,<br>beautiful memories and success.<br>May all your dreams come true! ✨",wish2:"May this New Year bring you a new morning full of hope,<br>May all your dreams come true.<br>Keep smiling every moment,<br>May your life be filled with happiness! 🎉",wishTitle:"✨ NEW YEAR WISHES",roseText:"A Special Rose For You",roseSub:"A lovely Rose made with Coding",madeBy:"MADE WITH ❤️ BY VIVEKANAND",happy:"HAPPY NEW<br>YEAR"},
+urdu:{dear:"پیارے",wishPara:"نیا سال آپ کے لیے<br>بے پناہ خوشیاں، نئے خواب،<br>خوبصورت یادیں اور کامیابی لے کر آئے۔<br>آپ کے تمام خواب پورے ہوں! ✨",wish2:"نئے سال کی نئی صبح ہو خاص،<br>پورے ہوں تمہارے ہر ایک ارمان۔<br>ہنستے رہو تم ہر پل، ہر بار،<br>خوشیوں سے بھرا رہے تمہارا جہاں! 🎉",wishTitle:"✨ نئے سال کی مبارکباد",roseText:"تمہارے لیے ایک خاص گلاب",roseSub:"کوڈنگ سے بنا ہوا پیارا سا گلاب",madeBy:"❤️ ویویکانند کی طرف سے بنایا گیا ❤️",happy:"نیا سال<br>مبارک ہو"},
+hinglish:{dear:"Dear",wishPara:"May this New Year bring you<br>endless happiness, new dreams,<br>beautiful memories and success.<br>May all your dreams come true! ✨",wish2:"Naye saal ki nayi subah ho khaas,<br>Poore hon tumhare har ek armaan.<br>Haste raho tum har pal, har baar,<br>Khushiyon se bhara rahe tumhara sansaar! 🎉",wishTitle:"✨ NEW YEAR WISHES",roseText:"A Special Rose For You",roseSub:"Coding se bana hua pyaara sa Rose",madeBy:"MADE WITH ❤️ BY VIVEKANAND",happy:"HAPPY NEW<br>YEAR"}
+};let SHAYARI={
+hindi:{"Dost":"नए साल में मुस्कान तुम्हारी कभी कम न हो,<br>खुशियों का कोई पल तुमसे दूर न हो।<br>दोस्ती रहे हमेशा यूँ ही बरकरार,<br>हर दिन तुम्हारा बने शानदार! ❤️🥰","Apna Dost":"तू अपना दोस्त नहीं, अपना भाई है,<br>तेरे साथ हर पल यादगार है।<br>नया साल लाए तेरे लिए खुशियाँ हज़ार,<br>तू हमेशा रहे मेरा यार! 🤝❤️","Jigri Bhai":"जिगरी भाई तू मेरी जान है,<br>तेरे बिना हर महफ़िल सूना है।<br>नया साल तेरे लिए लाए दौलत-शोहरत,<br>तू हमेशा रहे मेरा जिगरी यार! 🔥❤️","Best Friend":"तू बेस्ट फ्रेंड नहीं, मेरी जान है,<br>तेरे बिना हर खुशी अधूरी सी लगती है।<br>नया साल लाए तेरे लिए खुशियाँ हज़ार,<br>तू हमेशा रहे यूँ ही मेरा यार! 💎❤️","Bhai":"भाई तू मेरा गर्व है, मेरी शान है,<br>तेरे साथ हर मुश्किल आसान है।<br>नए साल में तू और आगे बढ़े,<br>बस यही मेरी दुआ है मेरे भाई! 💪🔥","Bhaiya":"भैया आपका आशीर्वाद ही सब कुछ है,<br>आपके बिना हर खुशी अधूरी है।<br>नया साल लाए आपके लिए खुशियाँ अपार,<br>आप हमेशा खुश रहें मेरे भैया! 🙏❤️","Chote Bhai":"मेरे छोटे भाई, तू मेरी जान है,<br>तेरी हँसी से ही घर में रौनक है।<br>नया साल लाए तेरे लिए सपने हज़ार,<br>तू बड़ा होके बने सबसे बड़ा स्टार! 👦⭐","Behen":"मेरी प्यारी बहना, तू मेरी जान है,<br>तेरी हँसी से ही मेरी दुनिया रोशन है।<br>नया साल लाए तेरे लिए खुशियाँ अपार,<br>तू हमेशा खुश रहे मेरा प्यार! 🌸❤️","Dada":"दादा आपका प्यार ही मेरी ताकत है,<br>आपकी दुआ से ही हर मुश्किल आसान है।<br>नया साल लाए आपके लिए सेहत और खुशी,<br>आपका साया हमेशा बना रहे! 👴❤️","Papa":"पापा आप मेरे हीरो हो, मेरी दुनिया हो,<br>आपकी मेहनत से ही मेरी पहचान है।<br>नया साल लाए आपके लिए खुशियाँ हज़ार,<br>आप हमेशा खुश रहें मेरे पापा! ❤️🙏","Jija":"जीजा जी, आप घर की शान हो,<br>आपके आने से घर में रौनक है।<br>नया साल लाए आपके लिए खुशियाँ अपार,<br>आप हमेशा खुश रहें हमारे जीजा! 🤵❤️","Bhanja":"मेरे प्यारे भांजे, तू मेरी जान है,<br>तेरी शैतानी से ही घर में जान है।<br>नया साल लाए तेरे लिए खुशियाँ हज़ार,<br>तू बने सबसे बड़ा सुपरस्टार! 👶⭐","Muslim Dost":"मेरे मुस्लिम दोस्त, तू मेरा भाई है,<br>हमारा प्यार मज़हब से ऊपर है।<br>नया साल लाए तेरे लिए बरकत हज़ार,<br>अल्लाह तुझे हमेशा खुश रखे मेरे यार! ☪️❤️","Hindu Dost":"मेरे हिंदू दोस्त, तू मेरा भाई है,<br>हमारी दोस्ती सबसे ऊपर है।<br>नया साल लाए तेरे लिए खुशियाँ हज़ार,<br>भगवान तुझे हमेशा खुश रखे मेरे यार! 🕉️❤️","Crush":"तुम्हें देख के दिल ने ये फ़रमाया है,<br>नया साल तुम्हारे साथ मनाना है।<br>बस एक बार मुस्कुरा के देख लो,<br>दिल ने तुम्हें ही अपना बनाया है! 😍❤️","Love":"मेरी जान, तुम मेरी दुनिया हो,<br>तुम्हारे बिना हर खुशी अधूरी है।<br>नया साल बस तुम्हारे साथ बिताना है,<br>हर जन्म में तुम्हें ही चाहना है! ❤️🥰","Girlfriend":"मेरी जान, तुम मेरी सबसे बड़ी खुशी हो,<br>तुम्हारे साथ हर पल हसीन है।<br>नया साल तुम्हारे साथ और भी खास होगा,<br>क्योंकि तुम ही मेरी दुनिया हो! 💋❤️","Boyfriend":"तुम मेरी दुनिया, मेरी खुशी हो,<br>तुम्हारे बिना सब सूना सूना लगता है।<br>नया साल तुम्हारे साथ मनाना है,<br>हर साल तुम्हें ही चाहना है! 😘❤️","Family":"मेरा परिवार मेरी सबसे बड़ी दौलत है,<br>आपके बिना हर खुशी अधूरी है।<br>नया साल लाए आपके लिए खुशियाँ हज़ार,<br>बस आपका आशीर्वाद बना रहे हर बार! 🏠❤️"},
+english:{"Dost":"May your smile never fade in the New Year,<br>May no happy moment ever leave you.<br>May our friendship stay strong forever,<br>May every day of yours be wonderful! ❤️🥰","Apna Dost":"You are not just my friend, you are my brother,<br>Every moment with you is memorable.<br>May the New Year bring you a thousand joys,<br>Stay my friend forever! 🤝❤️","Jigri Bhai":"My jigri brother, you are my life,<br>Without you every gathering feels empty.<br>May the New Year bring you fame and fortune,<br>Stay my jigri friend forever! 🔥❤️","Best Friend":"You are not just my best friend, you are my life,<br>Without you every happiness feels incomplete.<br>May the New Year bring you a thousand joys,<br>Stay my friend forever! 💎❤️","Bhai":"Brother, you are my pride, my honour,<br>With you every difficulty becomes easy.<br>May you go even further in the New Year,<br>This is my prayer for you, my brother! 💪🔥","Bhaiya":"Bhaiya, your blessings are everything,<br>Without you every happiness is incomplete.<br>May the New Year bring you endless joys,<br>Stay happy always, my Bhaiya! 🙏❤️","Chote Bhai":"My little brother, you are my life,<br>Your smile brings light to our home.<br>May the New Year bring you a thousand dreams,<br>Grow up to become the biggest star! 👦⭐","Behen":"My lovely sister, you are my life,<br>Your smile lights up my world.<br>May the New Year bring you endless joys,<br>Stay happy always, my love! 🌸❤️","Dada":"Dada, your love is my strength,<br>Your blessings make every difficulty easy.<br>May the New Year bring you health and happiness,<br>May your shadow always stay over us! 👴❤️","Papa":"Papa, you are my hero, my world,<br>Your hard work is my identity.<br>May the New Year bring you a thousand joys,<br>Stay happy always, my Papa! ❤️🙏","Jija":"Jija ji, you are the pride of our home,<br>Your arrival brings joy to our house.<br>May the New Year bring you endless joys,<br>Stay happy always, our Jija! 🤵❤️","Bhanja":"My lovely Bhanja, you are my life,<br>Your mischief brings life to our home.<br>May the New Year bring you a thousand joys,<br>Become the biggest superstar! 👶⭐","Muslim Dost":"My Muslim friend, you are my brother,<br>Our love is above religion.<br>May the New Year bring you a thousand blessings,<br>May Allah keep you happy always, my friend! ☪️❤️","Hindu Dost":"My Hindu friend, you are my brother,<br>Our friendship is above all.<br>May the New Year bring you a thousand joys,<br>May God keep you happy always, my friend! 🕉️❤️","Crush":"Seeing you, my heart has decided,<br>I want to celebrate the New Year with you.<br>Just smile at me once,<br>My heart has chosen only you! 😍❤️","Love":"My love, you are my world,<br>Without you every happiness is incomplete.<br>I want to spend the New Year only with you,<br>I want you in every life! ❤️🥰","Girlfriend":"My love, you are my biggest happiness,<br>Every moment with you is beautiful.<br>The New Year will be even more special with you,<br>Because you are my world! 💋❤️","Boyfriend":"You are my world, my happiness,<br>Without you everything feels empty.<br>I want to celebrate the New Year with you,<br>I want you every year! 😘❤️","Family":"My family is my biggest wealth,<br>Without you every happiness is incomplete.<br>May the New Year bring you a thousand joys,<br>May your blessings stay with me always! 🏠❤️"},
+urdu:{"Dost":"نئے سال میں تمہاری مسکان کبھی کم نہ ہو،<br>خوشیوں کا کوئی پل تم سے دور نہ ہو۔<br>دوستی رہے ہمیشہ یوں ہی برقرار،<br>ہر دن تمہارا بنے شاندار! ❤️🥰","Apna Dost":"تو اپنا دوست نہیں، اپنا بھائی ہے،<br>تیرے ساتھ ہر پل یادگار ہے۔<br>نیا سال لائے تیرے لیے خوشیاں ہزار،<br>تو ہمیشہ رہے میرا یار! 🤝❤️","Jigri Bhai":"جگری بھائی تو میری جان ہے،<br>تیرے بغیر ہر محفل سونی ہے۔<br>نیا سال تیرے لیے لائے دولت و شہرت،<br>تو ہمیشہ رہے میرا جگری یار! 🔥❤️","Best Friend":"تو بیسٹ فرینڈ نہیں، میری جان ہے،<br>تیرے بغیر ہر خوشی ادھوری سی لگتی ہے۔<br>نیا سال لائے تیرے لیے خوشیاں ہزار،<br>تو ہمیشہ رہے یوں ہی میرا یار! 💎❤️","Bhai":"بھائی تو میرا فخر ہے، میری شان ہے،<br>تیرے ساتھ ہر مشکل آسان ہے۔<br>نئے سال میں تو اور آگے بڑھے،<br>بس یہی میری دعا ہے میرے بھائی! 💪🔥","Bhaiya":"بھیا آپ کا آشیرباد ہی سب کچھ ہے،<br>آپ کے بغیر ہر خوشی ادھوری ہے۔<br>نیا سال لائے آپ کے لیے خوشیاں بے شمار،<br>آپ ہمیشہ خوش رہیں میرے بھیا! 🙏❤️","Chote Bhai":"میرے چھوٹے بھائی، تو میری جان ہے،<br>تیری ہنسی سے ہی گھر میں رونق ہے۔<br>نیا سال لائے تیرے لیے خواب ہزار،<br>تو بڑا ہو کر بنے سب سے بڑا اسٹار! 👦⭐","Behen":"میری پیاری بہن، تو میری جان ہے،<br>تیری ہنسی سے ہی میری دنیا روشن ہے۔<br>نیا سال لائے تیرے لیے خوشیاں بے شمار،<br>تو ہمیشہ خوش رہے میرا پیار! 🌸❤️","Dada":"دادا آپ کا پیار ہی میری طاقت ہے،<br>آپ کی دعا سے ہی ہر مشکل آسان ہے۔<br>نیا سال لائے آپ کے لیے صحت اور خوشی،<br>آپ کا سایہ ہمیشہ بنا رہے! 👴❤️","Papa":"پاپا آپ میرے ہیرو ہو، میری دنیا ہو،<br>آپ کی محنت سے ہی میری پہچان ہے۔<br>نیا سال لائے آپ کے لیے خوشیاں ہزار،<br>آپ ہمیشہ خوش رہیں میرے پاپا! ❤️🙏","Jija":"جیجا جی، آپ گھر کی شان ہو،<br>آپ کے آنے سے گھر میں رونق ہے۔<br>نیا سال لائے آپ کے لیے خوشیاں بے شمار،<br>آپ ہمیشہ خوش رہیں ہمارے جیجا! 🤵❤️","Bhanja":"میرے پیارے بھانجے، تو میری جان ہے،<br>تیری شرارت سے ہی گھر میں جان ہے۔<br>نیا سال لائے تیرے لیے خوشیاں ہزار،<br>تو بنے سب سے بڑا سپر اسٹار! 👶⭐","Muslim Dost":"میرے مسلم دوست، تو میرا بھائی ہے،<br>ہمارا پیار مذہب سے اوپر ہے۔<br>نیا سال لائے تیرے لیے برکت ہزار،<br>اللہ تجھے ہمیشہ خوش رکھے میرے یار! ☪️❤️","Hindu Dost":"میرے ہندو دوست، تو میرا بھائی ہے،<br>ہماری دوستی سب سے اوپر ہے۔<br>نیا سال لائے تیرے لیے خوشیاں ہزار،<br>بھگوان تجھے ہمیشہ خوش رکھے میرے یار! 🕉️❤️","Crush":"تمہیں دیکھ کر دل نے یہ فرمایا ہے،<br>نیا سال تمہارے ساتھ منانا ہے۔<br>بس ایک بار مسکرا کر دیکھ لو،<br>دل نے تمہیں ہی اپنا بنایا ہے! 😍❤️","Love":"میری جان، تم میری دنیا ہو،<br>تمہارے بغیر ہر خوشی ادھوری ہے۔<br>نیا سال بس تمہارے ساتھ گزارنا ہے،<br>ہر جنم میں تمہیں ہی چاہنا ہے! ❤️🥰","Girlfriend":"میری جان، تم میری سب سے بڑی خوشی ہو،<br>تمہارے ساتھ ہر پل حسین ہے۔<br>نیا سال تمہارے ساتھ اور بھی خاص ہوگا،<br>کیونکہ تم ہی میری دنیا ہو! 💋❤️","Boyfriend":"تم میری دنیا، میری خوشی ہو،<br>تمہارے بغیر سب سونا سونا لگتا ہے۔<br>نیا سال تمہارے ساتھ منانا ہے،<br>ہر سال تمہیں ہی چاہنا ہے! 😘❤️","Family":"میرا خاندان میری سب سے بڑی دولت ہے،<br>آپ کے بغیر ہر خوشی ادھوری ہے۔<br>نیا سال لائے آپ کے لیے خوشیاں ہزار،<br>بس آپ کا آشیرباد بنا رہے ہر بار! 🏠❤️"},
+hinglish:{"Dost":"Naye saal me muskaan tumhari kabhi kam na ho,<br>Khushiyon ka koi pal tumse door na ho.<br>Dosti rahe hamesha yun hi barkaraar,<br>Har din tumhara bane shandaar! ❤️🥰","Apna Dost":"Tu apna dost nahi, apna bhai hai,<br>Tere saath har pal yaadgaar hai.<br>Naya saal laaye tere liye khushiyan hazaar,<br>Tu hamesha rahe mera yaar! 🤝❤️","Jigri Bhai":"Jigri bhai tu meri jaan hai,<br>Tere bina har mehfil suna hai.<br>Naya saal tere liye laaye daulat-shohrat,<br>Tu hamesha rahe mera jigri yaar! 🔥❤️","Best Friend":"Tu best friend nahi, meri jaan hai,<br>Tere bina har khushi adhoori si lagti hai.<br>Naya saal laaye tere liye khushiyan hazaar,<br>Tu hamesha rahe yun hi mera yaar! 💎❤️","Bhai":"Bhai tu mera garv hai, meri shaan hai,<br>Tere saath har mushkil aasan hai.<br>Naye saal me tu aur aage badhe,<br>Bas yahi meri dua hai mere bhai! 💪🔥","Bhaiya":"Bhaiya aapka aashirwad hi sab kuch hai,<br>Aapke bina har khushi adhoori hai.<br>Naya saal laaye aapke liye khushiyan apaar,<br>Aap hamesha khush rahe mere bhaiya! 🙏❤️","Chote Bhai":"Mere chote bhai, tu meri jaan hai,<br>Teri hasi se hi ghar me rounak hai.<br>Naya saal laaye tere liye sapne hazaar,<br>Tu bada hoke bane sabse bada star! 👦⭐","Behen":"Meri pyaari behna, tu meri jaan hai,<br>Teri hasi se hi meri duniya roshan hai.<br>Naya saal laaye tere liye khushiyan apaar,<br>Tu hamesha khush rahe mera pyaar! 🌸❤️","Dada":"Dada aapka pyaar hi meri taakat hai,<br>Aapki dua se hi har mushkil aasan hai.<br>Naya saal laaye aapke liye sehat aur khushi,<br>Aapka saya hamesha bana rahe! 👴❤️","Papa":"Papa aap mere hero ho, meri duniya ho,<br>Aapki mehnat se hi meri pehchan hai.<br>Naya saal laaye aapke liye khushiyan hazaar,<br>Aap hamesha khush rahe mere papa! ❤️🙏","Jija":"Jija ji, aap ghar ki shaan ho,<br>Aapke aane se ghar me rounak hai.<br>Naya saal laaye aapke liye khushiyan apaar,<br>Aap hamesha khush rahe hamare jija! 🤵❤️","Bhanja":"Mere pyaare bhanje, tu meri jaan hai,<br>Teri shaitani se hi ghar me jaan hai.<br>Naya saal laaye tere liye khushiyan hazaar,<br>Tu bane sabse bada superstar! 👶⭐","Muslim Dost":"Mere muslim dost, tu mera bhai hai,<br>Humara pyaar mazhab se upar hai.<br>Naya saal laaye tere liye barkat hazaar,<br>Allah tujhe hamesha khush rakhe mere yaar! ☪️❤️","Hindu Dost":"Mere hindu dost, tu mera bhai hai,<br>Humari dosti sabse upar hai.<br>Naya saal laaye tere liye khushiyan hazaar,<br>Bhagwan tujhe hamesha khush rakhe mere yaar! 🕉️❤️","Crush":"Tumhe dekh ke dil ne ye farmaya hai,<br>Naya saal tumhare saath manana hai.<br>Bas ek baar muskura ke dekh lo,<br>Dil ne tumhe hi apna banaya hai! 😍❤️","Love":"Meri jaan, tum meri duniya ho,<br>Tumhare bina har khushi adhoori hai.<br>Naya saal bas tumhare saath bitana hai,<br>Har janam me tumhe hi chahna hai! ❤️🥰","Girlfriend":"Meri jaan, tum meri sabse badi khushi ho,<br>Tumhare saath har pal hasin hai.<br>Naya saal tumhare saath aur bhi khaas hoga,<br>Kyunki tum hi meri duniya ho! 💋❤️","Boyfriend":"Tum meri duniya, meri khushi ho,<br>Tumhare bina sab suna suna lagta hai.<br>Naya saal tumhare saath manana hai,<br>Har saal tumhe hi chahna hai! 😘❤️","Family":"Mera parivaar meri sabse badi daulat hai,<br>Aapke bina har khushi adhoori hai.<br>Naya saal laaye aapke liye khushiyan hazaar,<br>Bas aapka aashirwad bana rahe har baar! 🏠❤️"}
+};
+let baseTitles={"Dost":"💙 DOSTI SPECIAL","Apna Dost":"🤝 APNA DOST SPECIAL","Jigri Bhai":"🔥 JIGRI BHAI SPECIAL","Best Friend":"💎 BEST FRIEND SPECIAL","Bhai":"💪 BHAI SPECIAL","Bhaiya":"🙏 BHAIYA SPECIAL","Chote Bhai":"👦 CHOTE BHAI SPECIAL","Behen":"🌸 BEHEN SPECIAL","Dada":"👴 DADA SPECIAL","Papa":"❤️ PAPA SPECIAL","Jija":"🤵 JIJA SPECIAL","Bhanja":"👶 BHANJA SPECIAL","Muslim Dost":"☪️ MUSLIM DOST SPECIAL","Hindu Dost":"🕉️ HINDU DOST SPECIAL","Crush":"😍 CRUSH SPECIAL","Love":"❤️ LOVE SPECIAL","Girlfriend":"💋 GIRLFRIEND SPECIAL","Boyfriend":"😘 BOYFRIEND SPECIAL","Family":"🏠 FAMILY SPECIAL"};
+let baseShow={"Dost":"Mera Dost","Apna Dost":"Mera Apna Dost","Jigri Bhai":"Mera Jigri Bhai","Best Friend":"Mera Best Friend","Bhai":"Mera Bhai","Bhaiya":"Mere Bhaiya","Chote Bhai":"Mera Chota Bhai","Behen":"Meri Behen","Dada":"Mere Dada","Papa":"Mere Papa","Jija":"Mere Jija","Bhanja":"Mera Bhanja","Muslim Dost":"Mera Muslim Dost","Hindu Dost":"Mera Hindu Dost","Crush":"Mera Crush","Love":"Mera Love","Girlfriend":"Meri Girlfriend","Boyfriend":"Mera Boyfriend","Family":"Meri Family"};
+let baseShowHindi={"Dost":"मेरा दोस्त","Apna Dost":"मेरा अपना दोस्त","Jigri Bhai":"मेरा जिगरी भाई","Best Friend":"मेरा बेस्ट फ्रेंड","Bhai":"मेरा भाई","Bhaiya":"मेरे भैया","Chote Bhai":"मेरा छोटा भाई","Behen":"मेरी बहन","Dada":"मेरे दादा","Papa":"मेरे पापा","Jija":"मेरे जीजा","Bhanja":"मेरा भांजा","Muslim Dost":"मेरा मुस्लिम दोस्त","Hindu Dost":"मेरा हिंदू दोस्त","Crush":"मेरा क्रश","Love":"मेरा प्यार","Girlfriend":"मेरी गर्लफ्रेंड","Boyfriend":"मेरा बॉयफ्रेंड","Family":"मेरी फैमिली"};
+let baseShowUrdu={"Dost":"میرا دوست","Apna Dost":"میرا اپنا دوست","Jigri Bhai":"میرا جگری بھائی","Best Friend":"میرا بیسٹ فرینڈ","Bhai":"میرا بھائی","Bhaiya":"میرے بھیا","Chote Bhai":"میرا چھوٹا بھائی","Behen":"میری بہن","Dada":"میرے دادا","Papa":"میرے پاپا","Jija":"میرے جیجا","Bhanja":"میرا بھانجا","Muslim Dost":"میرا مسلم دوست","Hindu Dost":"میرا ہندو دوست","Crush":"میرا کرش","Love":"میرا پیار","Girlfriend":"میری گرل فرینڈ","Boyfriend":"میرا بوائے فرینڈ","Family":"میری فیملی"};
+function getInitials(name){
+  let parts=name.trim().split(/\s+/);
+  if(parts.length==1){ return parts[0].substring(0,2).toUpperCase(); }
+  return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
+}
+let tempName="",tempRel="Dost";
+function goPage2(){
+ let n=document.getElementById("username").value.trim();
+ if(!n){alert("Pehle apna naam likho!");return;}
+ tempName=n; tempRel=document.getElementById("relation").value;
+ document.getElementById("page1").style.display="none";
+ document.getElementById("page2").style.display="flex";
+ document.body.style.overflow="auto";
+}
+function selectLang(lang){
+ let L=LANG[lang];
+ document.getElementById("showName").innerText=tempName;
+ document.getElementById("showRelation").innerText=(lang=="hindi"?baseShowHindi[tempRel]:lang=="urdu"?baseShowUrdu[tempRel]:baseShow[tempRel])||"Mera Dost";
+ document.getElementById("userInitials").innerText=getInitials(tempName);
+ document.getElementById("userLogoName").innerText=tempName.toUpperCase();
+ document.getElementById("dearWord").innerText=L.dear;
+ document.getElementById("happyText").innerHTML=L.happy;
+ document.getElementById("wishPara").innerHTML=L.wishPara;
+ document.getElementById("wishTitle").innerText=L.wishTitle;
+ document.getElementById("wish2").innerHTML=L.wish2;
+ document.getElementById("roseText").innerText=L.roseText;
+ document.getElementById("roseSub").innerText=L.roseSub;
+ document.getElementById("madeBy").innerText=L.madeBy;
+ document.getElementById("shayariTitle").innerText=baseTitles[tempRel]||"💙 SPECIAL";
+ document.getElementById("shayariText").innerHTML=SHAYARI[lang][tempRel]||SHAYARI[lang]["Dost"];
+ if(lang=="urdu"){document.getElementById("shayariText").classList.add("urdu");document.getElementById("wishPara").classList.add("urdu");document.getElementById("wish2").classList.add("urdu");}
+ else{document.getElementById("shayariText").classList.remove("urdu");document.getElementById("wishPara").classList.remove("urdu");document.getElementById("wish2").classList.remove("urdu");}
+ document.getElementById("page2").style.display="none";
+ document.getElementById("page3").style.display="flex";
+ document.body.style.overflow="auto";
+ celebrating=true; boom();
+}
+function goBack1(){
+ document.getElementById("page2").style.display="none";
+ document.getElementById("page1").style.display="flex";
+ document.body.style.overflow="hidden";
+}
+function goBack2(){
+ document.getElementById("page3").style.display="none";
+ document.getElementById("page2").style.display="flex";
+ document.body.style.overflow="hidden";
+ celebrating=false;
+}
+
+function updateCountdown(){
+ const target=new Date("2027-01-01T00:00:00+05:30").getTime();
+ let diff=Math.max(0,target-Date.now());
+ const d=Math.floor(diff/86400000); diff%=86400000;
+ const h=Math.floor(diff/3600000); diff%=3600000;
+ const m=Math.floor(diff/60000); const s=Math.floor((diff%60000)/1000);
+ const values={cdDays:d,cdHours:h,cdMinutes:m,cdSeconds:s};
+ Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.textContent=String(value).padStart(2,"0");});
+}
+updateCountdown();setInterval(updateCountdown,1000);
+window.addEventListener("resize",()=>{cv.width=innerWidth;cv.height=innerHeight;W=cv.width;H=cv.height;});
+
+document.getElementById("username").addEventListener("keydown",e=>{if(e.key=="Enter") goPage2()});
+
+function sharePage(platform){
+  const pageUrl=window.location.href;
+  const shareText="🎉 Happy New Year 2027! ✨";
+  const encodedUrl=encodeURIComponent(pageUrl);
+  const encodedText=encodeURIComponent(shareText+" "+pageUrl);
+  const status=document.getElementById("shareStatus");
+
+  if(platform==="whatsapp"){
+    window.open("https://wa.me/?text="+encodedText,"_blank","noopener,noreferrer");
+  }else if(platform==="facebook"){
+    window.open("https://www.facebook.com/sharer/sharer.php?u="+encodedUrl,"_blank","noopener,noreferrer");
+  }else if(platform==="telegram"){
+    window.open("https://t.me/share/url?url="+encodedUrl+"&text="+encodeURIComponent(shareText),"_blank","noopener,noreferrer");
+  }else if(platform==="instagram"){
+    if(navigator.share){
+      navigator.share({title:"Happy New Year 2027",text:shareText,url:pageUrl})
+        .then(()=>{status.textContent="Share menu opened. Instagram select kar sakte hain.";})
+        .catch(()=>{});
+    }else{
+      copyPageLink();
+      status.textContent="Link copy ho gaya! Instagram kholkar chat ya story me paste karein.";
+    }
+  }else if(platform==="copy"){
+    copyPageLink();
+  }
+
+  function copyPageLink(){
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(pageUrl).then(()=>{
+        status.textContent="✅ Website link copy ho gaya!";
+      }).catch(fallbackCopy);
+    }else{
+      fallbackCopy();
+    }
+    function fallbackCopy(){
+      const field=document.createElement("textarea");
+      field.value=pageUrl;
+      field.style.position="fixed";
+      field.style.opacity="0";
+      document.body.appendChild(field);
+      field.select();
+      try{
+        document.execCommand("copy");
+        status.textContent="✅ Website link copy ho gaya!";
+      }catch(error){
+        status.textContent="Link copy nahi hua. Browser address bar se URL copy karein.";
+      }
+      field.remove();
+    }
+  }
+}
+
+</script>
+</body>
+</html>
