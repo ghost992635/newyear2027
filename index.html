@@ -36,6 +36,20 @@ button{width:100%;padding:14px;border:none;border-radius:28px;background:linear-
 .rose-box{margin-top:10px;font-size:13px;color:#ff8fb1}
 .lang-btn{width:100%;padding:14px;border-radius:14px;border:1px solid #3d8bff;background:#0a1a3e;color:#fff;font-size:16px;font-weight:bold;margin:6px 0;cursor:pointer}
 .urdu{font-family:Arial,sans-serif;direction:rtl}
+
+/* Share section */
+#shareSection{display:none;position:relative;z-index:3;width:100%;max-width:680px;margin:34px auto 80px;padding:22px 14px 30px;text-align:center}
+#shareSection h2{font-size:25px;margin-bottom:18px;color:#fff;text-shadow:0 0 12px #00ccff}
+.share-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.share-btn{width:auto;min-width:135px;padding:14px 20px;margin:0;border-radius:32px;font-size:17px;font-weight:600}
+.share-btn.whatsapp{background:#20c96b}
+.share-btn.facebook{background:#1877f2}
+.share-btn.telegram{background:#079bd3}
+.share-btn.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.share-btn.copy{display:block;width:min(100%,520px);margin:18px auto 0;background:#ffca05;color:#111}
+#shareStatus{min-height:22px;margin-top:12px;color:#8fffd5;font-size:14px}
+@media(max-width:420px){#shareSection{padding-left:10px;padding-right:10px}.share-btn{min-width:calc(50% - 8px);font-size:15px;padding:13px 10px}}
+
 </style>
 </head>
 <body>
@@ -113,6 +127,19 @@ button{width:100%;padding:14px;border:none;border-radius:28px;background:linear-
     <button class="back" onclick="goBack2()">← BACK</button>
   </div>
 </div>
+
+<section id="shareSection">
+  <h2>🎉 Share This Page 🎉</h2>
+  <div class="share-buttons">
+    <button class="share-btn whatsapp" onclick="shareTo('whatsapp')">WhatsApp</button>
+    <button class="share-btn facebook" onclick="shareTo('facebook')">Facebook</button>
+    <button class="share-btn telegram" onclick="shareTo('telegram')">Telegram</button>
+    <button class="share-btn instagram" onclick="shareTo('instagram')">Instagram</button>
+  </div>
+  <button class="share-btn copy" onclick="copyPageLink()">Copy Link</button>
+  <p id="shareStatus" aria-live="polite"></p>
+</section>
+
 <div class="by">By Vivekanand ❤️</div>
 
 <script>
@@ -125,7 +152,7 @@ for(let layer=0;layer<3;layer++){
  for(let i=0;i<cnt;i++){
   let t=i*2.39996+layer, r=maxR*Math.sqrt(Math.random());
   rose.push({x:CX+r*Math.cos(t),y:CY+r*Math.sin(t)*0.92,c:layer==2?"#8b0000":layer==1?"#cc0000":"#ff1a1a",s:0.7+Math.random()*1.2,ph:Math.random()*6.28});
- }
+    }
 }
 let time=0,celebrating=false;
 function boom(){
@@ -163,7 +190,7 @@ let baseTitles={"Dost":"💙 DOSTI SPECIAL","Apna Dost":"🤝 APNA DOST SPECIAL"
 let baseShow={"Dost":"Mera Dost","Apna Dost":"Mera Apna Dost","Jigri Bhai":"Mera Jigri Bhai","Best Friend":"Mera Best Friend","Bhai":"Mera Bhai","Bhaiya":"Mere Bhaiya","Chote Bhai":"Mera Chota Bhai","Behen":"Meri Behen","Dada":"Mere Dada","Papa":"Mere Papa","Jija":"Mere Jija","Bhanja":"Mera Bhanja","Muslim Dost":"Mera Muslim Dost","Hindu Dost":"Mera Hindu Dost","Crush":"Mera Crush","Love":"Mera Love","Girlfriend":"Meri Girlfriend","Boyfriend":"Mera Boyfriend","Family":"Meri Family"};
 let baseShowHindi={"Dost":"मेरा दोस्त","Apna Dost":"मेरा अपना दोस्त","Jigri Bhai":"मेरा जिगरी भाई","Best Friend":"मेरा बेस्ट फ्रेंड","Bhai":"मेरा भाई","Bhaiya":"मेरे भैया","Chote Bhai":"मेरा छोटा भाई","Behen":"मेरी बहन","Dada":"मेरे दादा","Papa":"मेरे पापा","Jija":"मेरे जीजा","Bhanja":"मेरा भांजा","Muslim Dost":"मेरा मुस्लिम दोस्त","Hindu Dost":"मेरा हिंदू दोस्त","Crush":"मेरा क्रश","Love":"मेरा प्यार","Girlfriend":"मेरी गर्लफ्रेंड","Boyfriend":"मेरा बॉयफ्रेंड","Family":"मेरी फैमिली"};
 let baseShowUrdu={"Dost":"میرا دوست","Apna Dost":"میرا اپنا دوست","Jigri Bhai":"میرا جگری بھائی","Best Friend":"میرا بیسٹ فرینڈ","Bhai":"میرا بھائی","Bhaiya":"میرے بھیا","Chote Bhai":"میرا چھوٹا بھائی","Behen":"میری بہن","Dada":"میرے دادا","Papa":"میرے پاپا","Jija":"میرے جیجا","Bhanja":"میرا بھانجا","Muslim Dost":"میرا مسلم دوست","Hindu Dost":"میرا ہندو دوست","Crush":"میرا کرش","Love":"میرا پیار","Girlfriend":"میری گرل فرینڈ","Boyfriend":"میرا بوائے فرینڈ","Family":"میری فیملی"};
-function getInitials(name){
+  function getInitials(name){
   let parts=name.trim().split(/\s+/);
   if(parts.length==1){ return parts[0].substring(0,2).toUpperCase(); }
   return (parts[0][0]+parts[parts.length-1][0]).toUpperCase();
@@ -196,6 +223,7 @@ function selectLang(lang){
  else{document.getElementById("shayariText").classList.remove("urdu");document.getElementById("wishPara").classList.remove("urdu");document.getElementById("wish2").classList.remove("urdu");}
  document.getElementById("page2").style.display="none";
  document.getElementById("page3").style.display="flex";
+ document.getElementById("shareSection").style.display="block";
  document.body.style.overflow="auto";
  celebrating=true; boom();
 }
@@ -205,37 +233,66 @@ function goBack1(){
 }
 function goBack2(){
  document.getElementById("page3").style.display="none";
+ document.getElementById("shareSection").style.display="none";
  document.getElementById("page2").style.display="flex";
  document.body.style.overflow="hidden";
  celebrating=false;
 }
 document.getElementById("username").addEventListener("keydown",e=>{if(e.key=="Enter") goPage2()});
+
+function getShareUrl(){
+  // Share the exact public page URL, without temporary query/hash fragments.
+  return window.location.href.split("#")[0];
+}
+function shareTo(platform){
+  const url=getShareUrl();
+  const text="🎉 Happy New Year 2027! Ye special wish dekho ❤️";
+  const encodedUrl=encodeURIComponent(url);
+  const encodedText=encodeURIComponent(text);
+  let target="";
+  if(platform==="whatsapp"){
+    target="https://wa.me/?text="+encodedText+"%20"+encodedUrl;
+  }else if(platform==="facebook"){
+    target="https://www.facebook.com/sharer/sharer.php?u="+encodedUrl;
+  }else if(platform==="telegram"){
+    target="https://t.me/share/url?url="+encodedUrl+"&text="+encodedText;
+  }else if(platform==="instagram"){
+    // Instagram does not provide a general web URL-sharing endpoint.
+    // Copy the link first, then open Instagram so it can be pasted into a message/story.
+    copyPageLink().then(()=>{
+      window.open("https://www.instagram.com/","_blank","noopener,noreferrer");
+      showShareStatus("Link copy ho gaya. Instagram me chat/story me paste kar do.");
+    });
+    return;
+  }
+  if(target) window.open(target,"_blank","noopener,noreferrer");
+}
+async function copyPageLink(){
+  const url=getShareUrl();
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(url);
+    }else{
+      const field=document.createElement("textarea");
+      field.value=url;field.setAttribute("readonly","");
+      field.style.position="fixed";field.style.opacity="0";
+      document.body.appendChild(field);field.select();
+      const ok=document.execCommand("copy");
+      field.remove();
+      if(!ok) throw new Error("Copy failed");
+    }
+    showShareStatus("✅ Website link copy ho gaya!");
+    return true;
+  }catch(err){
+    showShareStatus("Copy nahi hua. Browser ke address bar se link copy karein.");
+    return false;
+  }
+}
+function showShareStatus(message){
+  const el=document.getElementById("shareStatus");
+  if(el) el.textContent=message;
+}
+
 </script>
 </body>
-</html> 
-<!-- SHARE SECTION START -->
-<div style="text-align:center; margin:30px 0; font-family:Arial;">
-  <h3 style="color:#fff;">🎉 Share This Page 🎉</h3>
-  <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:15px;">
-
-    <a href="https://wa.me/?text=Happy%20New%20Year%202027%20🎉%20Dekho%20ye%20mast%20website%20-%20" target="_blank" style="background:#25D366; color:#fff; padding:12px 18px; border-radius:50px; text-decoration:none; font-weight:bold;">WhatsApp</a>
-
-    <a href="https://www.facebook.com/sharer/sharer.php?u=" target="_blank" style="background:#1877F2; color:#fff; padding:12px 18px; border-radius:50px; text-decoration:none; font-weight:bold;">Facebook</a>
-
-    <a href="https://t.me/share/url?url=&text=Happy%20New%20Year%202027%20🎉" target="_blank" style="background:#0088cc; color:#fff; padding:12px 18px; border-radius:50px; text-decoration:none; font-weight:bold;">Telegram</a>
-
-    <a href="https://www.instagram.com/" target="_blank" style="background:#E1306C; color:#fff; padding:12px 18px; border-radius:50px; text-decoration:none; font-weight:bold;">Instagram</a>
-
-    <button onclick="copyLink()" style="background:#ffcc00; color:#000; padding:12px 18px; border-radius:50px; border:none; font-weight:bold; cursor:pointer;">Copy Link</button>
-
-  </div>
-  <p id="copyMsg" style="color:#00ff88; margin-top:10px;"></p>
-</div>
-
-<script>
-function copyLink(){
-  navigator.clipboard.writeText(window.location.href);
-  document.getElementById('copyMsg').innerText = "Link Copy Ho Gaya! ✅";
-}
-</script>
-<!-- SHARE SECTION END -->
+</html>
